@@ -1,387 +1,90 @@
-<div align="center">
-  <img src="https://github.com/user-attachments/assets/4e69e004-17cb-4867-abb7-2932c2712d36" width="90%" />
-</div>
+<p align="center">
+  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/banner.svg" width="100%" alt="Ankan Basu. A product tag with an ink-dot portrait sways on a string: backend engineer, interning at Prosperr.io, B.Tech CSE at LPU, 9.04 CGPA, one of one."></a>
+</p>
 
+**I'm a backend engineer who builds for the worst minute of the day:** the sale that just opened, the event that arrived twice, the server that died halfway. I work mostly in Java and Spring Boot, with a soft spot for AI agents that have to prove they're right. I'm interning at [Prosperr.io](https://www.prosperr.io) and open to software engineering roles.
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/btn-linkedin.svg" width="24%" alt="LinkedIn"></a>
+  <a href="mailto:ankanbasu10@gmail.com"><img src="assets/btn-email.svg" width="24%" alt="Email"></a>
+  <a href="https://leetcode.com/u/ankanbasu10/"><img src="assets/btn-leetcode.svg" width="24%" alt="LeetCode"></a>
+  <a href="https://codeforces.com/profile/ankanbasu10"><img src="assets/btn-codeforces.svg" width="24%" alt="Codeforces"></a>
+</p>
+
+## The collection
+
+Every picture acts out what the project does. Click one to open the code.
+
+<p align="center">
+  <a href="https://github.com/ankan123basu/DropZone"><img src="assets/card-dropzone.svg" width="49%" alt="DropZone: thousands press Buy at once, and it never sells a pair twice"></a>
+  <a href="https://github.com/ankan123basu/Untangle"><img src="assets/card-untangle.svg" width="49%" alt="Untangle: support tickets pulled straight, with nothing counted twice"></a>
+  <a href="https://github.com/ankan123basu/Kaizen-Buildathon"><img src="assets/card-kaizen.svg" width="49%" alt="Kaizen: an AI agent that reads its own failures, then proves the fix"></a>
+  <a href="https://github.com/ankan123basu/vaapsi-agent"><img src="assets/card-vaapsi.svg" width="49%" alt="Vaapsi: finds failed payments and brings the money back"></a>
+  <a href="https://github.com/ankan123basu/Samjhauta"><img src="assets/card-samjhauta.svg" width="49%" alt="Samjhauta: two AI agents haggle for two people until they both agree"></a>
+  <a href="https://github.com/ankan123basu/Quantum-Book"><img src="assets/card-quantumbook.svg" width="49%" alt="QuantumBook: a stock exchange in miniature, matching orders as they land"></a>
+</p>
+
+**The numbers behind three of them**
+
+- **DropZone** sold exactly 1,000 of 1,000 pairs at 2,000 purchase attempts per second, with p99 latency of 24 to 95 ms on one laptop. It sold exactly 1,000 again each time Kafka, Redis, PostgreSQL, the worker or an API instance was killed mid-sale.
+- **Untangle** lists filtered tickets with a p95 of 5.3 ms at 50 requests per second, and has 443 backend tests.
+- **Kaizen** raised its pass rate from 20% to 70% on 10 tickets it had never seen. I built it alone in 3 hours.
+
+<details>
+<summary><b>Open the stockroom: nine more projects</b></summary>
 <br>
 
-<div align="center">
+| Project | What it does | Built with |
+|---|---|---|
+| [OutboxFlow](https://github.com/ankan123basu/OutboxFlow) | Schedules email, and rebuilds its queue from PostgreSQL after a restart | TypeScript, BullMQ, Redis |
+| [LIBRARIX](https://github.com/ankan123basu/LIBRARIX) | Campus library that uses a trie, Bloom filter, segment tree and Dijkstra | Java, Spring Boot, Next.js |
+| [ArcIQ](https://github.com/ankan123basu/ArcIQ-Intelligent-Graph-Routing-Engine) | City routes: fastest, safest or greenest, rerouted around roadblocks | Java, Spring Boot, React |
+| [CloudPulse](https://github.com/ankan123basu/CloudPulse) | Finds clashes between scheduled tasks and resolves them | Java, Docker, Jenkins, Grafana |
+| [Setu](https://github.com/ankan123basu/SETU) | Finds government schemes a person may qualify for, and checks each match | Python, LangGraph, ChromaDB |
+| [PII Redaction Tool](https://github.com/ankan123basu/PII-Redaction-Tool) | Swaps 11 types of personal data in Word files, keeping the formatting ([live](https://pii-redaction-tool-chi.vercel.app)) | Python, spaCy |
+| [LifeGrid](https://github.com/ankan123basu/LifeGrid) | Emergency blood network with live stock and donor matching | Next.js, FastAPI, MongoDB |
+| [EktaSahyog](https://github.com/ankan123basu/EktaSahyog) | Multilingual community platform with live chat and 3D worlds | React, Node.js, Socket.IO |
+| [DarkShield](https://github.com/ankan123basu/DARK-SHIELD) | Security operations dashboard with an AI analyst | Java, Spring Boot, React |
 
-![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=30&pause=1000&color=00D9FF&center=true&vCenter=true&random=false&width=700&height=70&lines=%E2%9A%A1+Hey%2C+I'm+Ankan+Basu;%E2%98%95+Java+Full+Stack+Engineer;%F0%9F%92%BB+MERN+Stack+Developer;%E2%98%81%EF%B8%8F+AWS+%26+DevOps+Enthusiast;%F0%9F%9A%80+Building+Scalable+Systems;%F0%9F%A4%96+GenAI+%26+Agentic+Systems+Engineer)
+</details>
 
-**`☕ Java Full Stack`** · **`💻 MERN Stack`** · **`🤖 GenAI`** · **`☁️ AWS & DevOps`** · **`🇮🇳 India`**
+## On the belt
 
+<img src="assets/conveyor.svg" width="100%" alt="Logos on two conveyor belts: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, Linux">
+
+## Receipt and label
+
+<p align="center">
+  <img src="assets/receipt.svg" width="49%" alt="A receipt prints: internship at Prosperr.io, B.Tech CSE at LPU with 9.04 CGPA, three hackathon wins, Kaizen built solo in three hours, 15 projects. Total: one engineer.">
+  <img src="assets/composition.svg" width="49%" alt="A clothing label: TypeScript in 9 of 15 projects, Java in 8, Python in 6, JavaScript in 5. Works under pressure. Do not deploy on Fridays. Dries out without coffee. Irons out bugs on medium heat.">
+</p>
+
+## Proof of work
+
+<img src="assets/commits.svg" width="100%" alt="One year of GitHub contributions drawn as a barcode, with one bar per day">
+
+<details>
+<summary><b>Small print: read before hiring</b></summary>
 <br>
-
-[![Profile Views](https://komarev.com/ghpvc/?username=ankan123basu&label=PROFILE+VIEWS&color=00D9FF&style=flat-square)](https://github.com/ankan123basu)
-[![Followers](https://img.shields.io/github/followers/ankan123basu?label=FOLLOWERS&color=00D9FF&style=flat-square)](https://github.com/ankan123basu)
-[![Stars](https://img.shields.io/github/stars/ankan123basu?label=TOTAL+STARS&color=00D9FF&style=flat-square)](https://github.com/ankan123basu)
-
-</div>
-
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/229223263-cf2e4b07-2615-4f87-9c38-e37600f8381a.gif" width="200" height="200" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/993370af-11f4-48e7-9e0d-e5b79c2e7890" width="200" height="200" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/212750996-938b257b-266c-45a7-9af7-655341c0f58b.gif" width="200" height="200" />
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:6C63FF,100:00D9FF&height=2" width="100%" />
-
-## <img src="https://user-images.githubusercontent.com/74038190/212284087-bbe7e430-757e-4901-90bf-4cd2ce3e1852.gif" width="24" height="24"> `System.out.println("whoami");`
-
-<table>
-<tr>
-<td>
 
 ```java
 public class Ankan extends Developer {
 
-    String name     = "Ankan Basu";
-    String location = "India 🇮🇳";
-    String education = "B.Tech CSE @ LPU";
+    private final int stock = 1;
+    private Coffee coffee = new Coffee();   // heap-allocated, never freed
 
-    String[] roles = {
-        "Java Full Stack Dev",
-        "MERN Stack Engineer",
-        "GenAI / LLM Engineer",
-        "DevOps Enthusiast"
-    };
-
-    String[] building = {
-        "Enterprise Microservices",
-        "Scalable Full-Stack Apps",
-        "RAG Pipelines & Agentic Workflows"
-    };
-
-    String[] learning = {
-        "Spring Cloud", "AWS", "System Design", "SpringBoot",
-        "LangGraph", "LangChain", "Agentic AI Systems"
-    };
-
-    String funFact = "Coffee is my heap-allocated"
-        + " resource — forgetting to free it"
-        + " throws OutOfMemoryException! ☕";
+    @Override
+    public Offer reply(Offer offer) {
+        if (offer.hasHardProblems()) {
+            return offer.accept();
+        }
+        throw new OutOfCoffeeException("Try again with a harder problem");
+    }
 }
 ```
 
-📫 **Reach me at:** ankanbasu10@gmail.com
+> "Nothing is true, everything is permitted." Except deploying on a Friday.
 
-</td>
-<td align="center">
-
-<br>
-
-> *"Nothing is true,*
-> *everything is permitted."*
-
-<br>
-
-<img src="https://user-images.githubusercontent.com/74038190/212259377-06fca729-ae7a-480f-8aea-e67670108a1c.jpg" width="400" />
-
-<br>
-
-**🗡️ Work in the dark,**
-**serve the light. 🦅**
-
-*— Like an Assassin, I debug*
-*what others can't see.*
-
-<br>
-
-</td>
-</tr>
-</table>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## <img src="https://media2.giphy.com/media/QssGEmpkyEOhBCb7e1/giphy.gif?cid=ecf05e47a0n3gi1bfqntqmob8g9aid1oyj2wr3ds3mg700bl&rid=giphy.gif" width="24" height="24"> Tech Arsenal
-
-<div align="center">
-
-**`💬 LANGUAGES`**
-
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-
-**`☕ JAVA FULL STACK`**
-
-![Spring Framework](https://img.shields.io/badge/Spring_Framework-6DB33F?style=flat-square&logo=spring&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![Spring MVC](https://img.shields.io/badge/Spring_MVC-6DB33F?style=flat-square&logo=spring&logoColor=white)
-![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=flat-square&logo=springsecurity&logoColor=white)
-![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=flat-square&logo=hibernate&logoColor=white)
-![JDBC](https://img.shields.io/badge/JDBC-007396?style=flat-square&logo=java&logoColor=white)
-![JWT](https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)
-![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=flat-square&logo=junit5&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
-
-**`💻 MERN FULL STACK`**
-
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
-
-**`🤖 GENERATIVE AI`**
-
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square)
-![RAG](https://img.shields.io/badge/RAG-FF6F00?style=flat-square)
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![Meta Llama](https://img.shields.io/badge/Llama-0467DF?style=flat-square&logo=meta&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6F00?style=flat-square)
-![Pinecone](https://img.shields.io/badge/Pinecone-000000?style=flat-square)
-![AI Agents](https://img.shields.io/badge/AI_Agents-00D9FF?style=flat-square)
-![Groq](https://img.shields.io/badge/Groq-F55036?style=flat-square)
-
-**`☁️ AWS & DEVOPS`**
-
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-
-**`🗄️ DATABASES`**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-
-**`🧪 TESTING & QA`**
-
-![JUnit5](https://img.shields.io/badge/JUnit5-25A162?style=flat-square&logo=junit5&logoColor=white)
-![Jest](https://img.shields.io/badge/Jest-C21325?style=flat-square&logo=jest&logoColor=white)
-![Supertest](https://img.shields.io/badge/Supertest-000000?style=flat-square&logo=testinglibrary&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)
-
-**`🛠️ TOOLS`**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
-![IntelliJ IDEA](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
-
-</div>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## 🏗️ Architecture I Build With
-
-<table>
-<tr>
-<td>
-
-```
-┌──────────────────────────────────────────────────────┐
-│                    CLIENT LAYER                       │
-│   React.js · Next.js · Tailwind CSS · Three.js       │
-├──────────────────────────────────────────────────────┤
-│                    API GATEWAY                        │
-│           Nginx · AWS API Gateway                     │
-├─────────────────┬────────────────────────────────────┤
-│  MERN SERVICES  │      JAVA MICROSERVICES            │
-│  Node + Express │  Spring Boot + Spring Security     │
-│  REST APIs      │  Hibernate / JPA                   │
-│  Socket.IO      │  JWT Auth                          │
-├─────────────────┴────────────────────────────────────┤
-│                 GENAI / AGENTIC LAYER                 │
-│  LangChain · LangGraph · RAG Pipelines · LLM Agents  │
-│  Vector Search (ChromaDB/Pinecone) · Gemini/OpenAI   │
-├──────────────────────────────────────────────────────┤
-│                    DATA LAYER                         │
-│   PostgreSQL · MongoDB · MySQL · Redis               │
-├──────────────────────────────────────────────────────┤
-│                 DEVOPS & CLOUD                        │
-│  Docker → Jenkins / GitHub Actions → AWS             │
-│                    Linux                              │
-└──────────────────────────────────────────────────────┘
-```
-
-</td>
-<td align="center">
-
-<br>
-
-**🏗️ Architect by day,**
-**beaver by night 🦫**
-
-> *"Why build one monolith*
-> *when you can build*
-> *10 microservices?"*
-
-<br>
-
-<img src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/49abd3ca-b048-4f27-b7e0-ea6a7b172ac3" width="400" />
-
-<br>
-
-**☕ Fueled by coffee,**
-**deployed with Docker,**
-**scaled with dreams. 🚀**
-
-<br>
-
-</td>
-</tr>
-</table>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:6C63FF,100:00D9FF&height=2" width="100%" />
-
-
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## 🔌 Connect With Me &nbsp; <img src="https://user-images.githubusercontent.com/74038190/216120981-b9507c36-0e04-4469-8e27-c99271b45ba5.gif" width="40" height="40" />
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  <a href="https://github.com/ankan123basu"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" /></a>
-  <a href="https://x.com/AnkanBasu02"><img src="https://img.shields.io/badge/𝕏_(Twitter)-000000?style=for-the-badge&logo=x&logoColor=white" /></a>
-  <a href="https://leetcode.com/u/ankanbasu10/"><img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" /></a>
-  <a href="https://codeforces.com/profile/ankanbasu10"><img src="https://img.shields.io/badge/Codeforces-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" /></a>
-  <a href="https://www.codechef.com/users/ankanbasu10"><img src="https://img.shields.io/badge/CodeChef-5B4638?style=for-the-badge&logo=codechef&logoColor=white" /></a>
-  <a href="mailto:ankanbasu10@gmail.com"><img src="https://img.shields.io/badge/ankanbasu10@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white" /></a>
-  <a href="RESUME_URL_HERE"><img src="https://img.shields.io/badge/Resume-000000?style=for-the-badge&logo=readdotcv&logoColor=white" /></a>
-</p>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## 📊 GitHub Stats
-
-<div align="center">
-  <img src="https://github-readme-streak-stats-git-main-akankshs-projects-296d3a31.vercel.app?user=ankan123basu&theme=tokyonight&hide_border=true" alt="Ankan's Streak" width="70%" />
-</div>
-
-<br>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ankan123basu&theme=tokyo-night&hide_border=true&area=true" alt="Activity Graph" width="100%" />
-</div>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## 🕹️ Quest Log — Click to Expand!
-
-<details>
-<summary>☕ <b>Main Quest: Java Full Stack Mastery</b></summary>
-<br>
-
-| Status | Quest | XP |
-| :----: | ----- | :--: |
-| ✅ | Master Core Java & OOP Principles | ⭐⭐⭐ |
-| ✅ | Build REST APIs with Spring Boot | ⭐⭐⭐⭐ |
-| ✅ | Implement Spring Security & JWT Auth | ⭐⭐⭐⭐ |
-| ✅ | Database Design with Hibernate/JPA | ⭐⭐⭐ |
-| 🔄 | Spring Cloud Microservices Architecture | ⭐⭐ |
-| 🔄 | Master Enterprise Design Patterns | ⭐⭐ |
+You read the small print. That's exactly the kind of person I want to work with: [say hello](mailto:ankanbasu10@gmail.com).
 
 </details>
-
-<details>
-<summary>💻 <b>Main Quest: MERN Stack Mastery</b></summary>
-<br>
-
-| Status | Quest | XP |
-| :----: | ----- | :--: |
-| ✅ | Master JavaScript & ES6+ | ⭐⭐⭐ |
-| ✅ | Build SPAs with React & Next.js | ⭐⭐⭐⭐ |
-| ✅ | Backend APIs with Node.js & Express | ⭐⭐⭐⭐ |
-| ✅ | MongoDB & Mongoose for Data Layer | ⭐⭐⭐ |
-| ✅ | Deploy Full-Stack Apps to Production | ⭐⭐⭐⭐ |
-| 🔄 | Advanced State Management & Performance | ⭐⭐ |
-
-</details>
-
-<details>
-<summary>☁️ <b>Side Quest: AWS & DevOps</b></summary>
-<br>
-
-| Status | Quest | XP |
-| :----: | ----- | :--: |
-| ✅ | Containerization with Docker | ⭐⭐⭐ |
-| ✅ | CI/CD with Jenkins & GitHub Actions | ⭐⭐⭐ |
-| ✅ | Linux Server Administration | ⭐⭐⭐ |
-| 🔄 | AWS Services (EC2, S3, RDS, Lambda) | ⭐⭐ |
-| 🔜 | Infrastructure as Code | ⭐ |
-
-</details>
-
-<details>
-<summary>🤖 <b>Side Quest: Generative AI & Agentic Systems</b></summary>
-<br>
-
-| Status | Quest | XP |
-| :----: | ----- | :--: |
-| ✅ | Build RAG Pipelines (Chunking, Embeddings, Vector DBs) | ⭐⭐⭐ |
-| ✅ | Design LangGraph StateGraphs & Conditional Routing | ⭐⭐⭐⭐ |
-| ✅ | LangChain Prompt Templates & LCEL Chains | ⭐⭐⭐ |
-| 🔄 | Multi-Agent Orchestration | ⭐⭐ |
-| 🔜 | Fine-tuning & Model Evaluation Pipelines | ⭐ |
-
-</details>
-
-<details>
-<summary>⚔️ <b>Side Quest: Competitive Programming</b></summary>
-<br>
-
-| Platform | Profile | Status |
-| :------: | ------- | :----: |
-| 🟡 LeetCode | [ankanbasu10](https://leetcode.com/u/ankanbasu10/) | Active |
-| 🟢 Codeforces | [ankanbasu10](https://codeforces.com/profile/ankanbasu10) | Active |
-| 🔵 CodeChef | [ankanbasu10](https://www.codechef.com/users/ankanbasu10) | Active |
-
-</details>
-
-<details>
-<summary>🎁 <b>Secret Loot — Click for Surprise!</b></summary>
-<br>
-
-<div align="center">
-  <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" width="200" height="200" />
-  <br><br>
-  <b>You found OUT the secret chest! 🎉</b><br>
-  <em>Here's a mass of XP for being curious!</em><br><br>
-  <img src="https://img.shields.io/badge/+500_XP_BONUS-FFD700?style=for-the-badge&logo=hackthebox&logoColor=black" />
-</div>
-
-</details>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:00D9FF,50:6C63FF,100:00D9FF&height=2" width="100%" />
-
-## 💡 Coding Philosophy
-
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/74038190/212747919-84b68444-0d81-46db-a338-7ec50e9dd4cd.gif" width="250" height="250" />
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://user-images.githubusercontent.com/74038190/218265814-3084a4ba-809c-4135-afc0-8685d0f634b3.gif" width="250" height="250" />
-  <br><br>
-  <p align="center">
-  <img src="https://img.shields.io/badge/Code-is%20like%20humor-blueviolet?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Stay-curious-red?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Keep_shipping-fast-green?style=for-the-badge" />
-</p>
-  <blockquote>
-    <b><em>"Build solutions that matter — where enterprise architecture meets scalability, and automation meets excellence."</em></b>
-  </blockquote>
-</div>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
-
-## 💡 Wisdom Drops
-
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Dev Quote" />
-</p>
-
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" height="6" />
