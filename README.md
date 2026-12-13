@@ -18,7 +18,7 @@ Every picture acts out what the project does. Click one to open the code.
 <p align="center">
   <a href="https://github.com/ankan123basu/DropZone"><img src="assets/card-dropzone.svg" width="49%" alt="DropZone: thousands press Buy at once, and it never sells a pair twice"></a>
   <a href="https://github.com/ankan123basu/Untangle"><img src="assets/card-untangle.svg" width="49%" alt="Untangle: support tickets pulled straight, with nothing counted twice"></a>
-  <a href="https://github.com/ankan123basu/Kaizen-Buildathon"><img src="assets/card-kaizen.svg" width="49%" alt="Kaizen: an AI agent that reads its own failures, then proves the fix"></a>
+  <a href="https://github.com/ankan123basu/EktaSahyog"><img src="assets/card-ektasahyog.svg" width="49%" alt="EktaSahyog: say it once, and friends read it in nine Indian languages"></a>
   <a href="https://github.com/ankan123basu/vaapsi-agent"><img src="assets/card-vaapsi.svg" width="49%" alt="Vaapsi: finds failed payments and brings the money back"></a>
   <a href="https://github.com/ankan123basu/Samjhauta"><img src="assets/card-samjhauta.svg" width="49%" alt="Samjhauta: two AI agents haggle for two people until they both agree"></a>
   <a href="https://github.com/ankan123basu/Quantum-Book"><img src="assets/card-quantumbook.svg" width="49%" alt="QuantumBook: a stock exchange in miniature, matching orders as they land"></a>
@@ -28,7 +28,7 @@ Every picture acts out what the project does. Click one to open the code.
 
 - **DropZone** sold exactly 1,000 of 1,000 pairs at 2,000 purchase attempts per second, with p99 latency of 24 to 95 ms on one laptop. It sold exactly 1,000 again each time Kafka, Redis, PostgreSQL, the worker or an API instance was killed mid-sale.
 - **Untangle** lists filtered tickets with a p95 of 5.3 ms at 50 requests per second, and has 443 backend tests.
-- **Kaizen** raised its pass rate from 20% to 70% on 10 tickets it had never seen. I built it alone in 3 hours.
+- **EktaSahyog** translates live chat into nine Indian languages. I was lead developer and architect in a team of three.
 
 <details>
 <summary><b>Open the stockroom: nine more projects</b></summary>
@@ -43,14 +43,22 @@ Every picture acts out what the project does. Click one to open the code.
 | [Setu](https://github.com/ankan123basu/SETU) | Finds government schemes a person may qualify for, and checks each match | Python, LangGraph, ChromaDB |
 | [PII Redaction Tool](https://github.com/ankan123basu/PII-Redaction-Tool) | Swaps 11 types of personal data in Word files, keeping the formatting ([live](https://pii-redaction-tool-chi.vercel.app)) | Python, spaCy |
 | [LifeGrid](https://github.com/ankan123basu/LifeGrid) | Emergency blood network with live stock and donor matching | Next.js, FastAPI, MongoDB |
-| [EktaSahyog](https://github.com/ankan123basu/EktaSahyog) | Multilingual community platform with live chat and 3D worlds | React, Node.js, Socket.IO |
+| [Kaizen](https://github.com/ankan123basu/Kaizen-Buildathon) | AI agent that learns from its failures: 20% to 70% on 10 unseen tickets, built solo in 3 hours | TypeScript, Python |
 | [DarkShield](https://github.com/ankan123basu/DARK-SHIELD) | Security operations dashboard with an AI analyst | Java, Spring Boot, React |
 
 </details>
 
-## On the belt
+## Crash tested
 
-<img src="assets/conveyor.svg" width="100%" alt="Logos on two conveyor belts: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, Linux">
+Good products get smashed before they ship. These are the results of DropZone's real crash tests.
+
+<a href="https://github.com/ankan123basu/DropZone"><img src="assets/crash-test.svg" width="100%" alt="A crash-test weight flattens Kafka, Redis, the worker, one API server and PostgreSQL in turn, each in the middle of a test sale. Every time, exactly 1,000 pairs were sold."></a>
+
+## The machine
+
+Watch the shelf: the tools each project needs hop down, ride in, and come out as that project.
+
+<img src="assets/workshop.svg" width="100%" alt="A machine that turns tools into projects. On the shelf: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, Linux">
 
 ## Receipt and label
 

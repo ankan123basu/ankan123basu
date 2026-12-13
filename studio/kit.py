@@ -45,6 +45,20 @@ def measure(s, size, style="b", track=0):
     return sum(glyph(style, c)[1] for c in s) * size / EM + track * max(len(s) - 1, 0)
 
 
+def word(s, cx, y, size, fill):
+    """A word in an Indian script, centred on cx. Letters join, so the word is traced as one shape."""
+    f = ImageFont.truetype("C:/Windows/Fonts/Nirmala.ttc", 400, index=1, layout_engine=ImageFont.Layout.RAQM)
+    w = int(f.getlength(s))
+    im = Image.new("L", (w + 400, 1000))
+    ImageDraw.Draw(im).text((200, 600), s, font=f, fill=255, anchor="ls")
+    d = ""
+    for c in cv2.findContours((np.array(im) > 127).astype("uint8"), cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)[0]:
+        pts = cv2.approxPolyDP(c, 1.2, True)[:, 0]
+        if len(pts) > 2:
+            d += "M" + "L".join(f"{x - 200 - w // 2} {v - 600}" for x, v in pts) + "Z"
+    return f'<path transform="translate({cx} {y}) scale({size / 400:.4f})" fill="{fill}" fill-rule="evenodd" d="{d}"/>'
+
+
 class Doc:
     def __init__(self, w, h, title, desc, uid):
         self.w, self.h, self.title, self.desc, self.uid = w, h, title, desc, uid

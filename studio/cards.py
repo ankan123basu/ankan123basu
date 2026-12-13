@@ -73,24 +73,25 @@ def untangle():
     done(d, "untangle")
 
 
-def kaizen():
-    d = card("kz", "Kaizen", "An AI agent that reads its own", "failures, then proves the fix.",
-             "TypeScript, Python, LLM evaluation", LILAC, INK,
-             "Pass rate climbs from 20 to 70 percent. A change that makes it worse is thrown out.")
-    T, base = 10, 226
-    for i, v in enumerate([20, 30, 50, 70]):
-        h, x, at = v * 2.45, 44 + i * 92, 4 + i * 11
-        d.style(f"@keyframes k{i}{{0%,{at}%{{transform:scaleY(0)}}{at + 6}%,95%{{transform:scaleY(1)}}100%{{transform:scaleY(0)}}}}"
-                f".k{i}{{transform-origin:0 {base}px;animation:k{i} {T}s cubic-bezier(.2,.9,.3,1.2) infinite}}")
-        d.add(f'<g class="k{i}">', rect(x, base - h, 78, h, BLUE if v == 70 else INK, 5),
-              d.text(f"{v}%", x + 39, base - h + 37, 34, "d", ICE, "middle"), "</g>")
-    d.style(f"@keyframes bad{{0%,50%{{transform:scaleY(0)}}56%,66%{{transform:none;opacity:1}}"
-            f"76%{{transform:translate(70px,60px) rotate(38deg);opacity:1}}82%,100%{{transform:translate(150px,330px) rotate(95deg);opacity:0}}}}"
-            f".bad{{transform-origin:451px {base}px;opacity:0;animation:bad {T}s ease-in infinite}}"
-            f"@keyframes no{{0%,58%{{opacity:0}}60%,90%{{opacity:1}}94%,100%{{opacity:0}}}}.no{{animation:no {T}s infinite}}")
-    d.add('<g class="bad">', rect(412, 104, 78, 122, CORAL, 5), "</g>")
-    d.add('<g class="no">', d.text("worse?", 500, 64, 38, "d", CORAL, "middle"), d.text("undone", 500, 98, 38, "d", INK, "middle"), "</g>")
-    done(d, "kaizen")
+def ektasahyog():
+    d = card("ek", "EktaSahyog", "Say it once, and friends read it", "in nine Indian languages.",
+             "React, Node.js, MongoDB, Socket.IO", LILAC, INK,
+             "Nine chat bubbles say hello, then flip one by one into nine Indian languages.")
+    T = 9
+    hello = ["नमस्ते", "নমস্কার", "வணக்கம்", "నమస్కారం", "नमस्कार", "નમસ્તે", "ನಮಸ್ಕಾರ", "നമസ്കാരം", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"]
+    looks = [(INK, MINT), (CORAL, INK), (ICE, BLUE), (MINT, INK), (BLUE, ICE), (INK, ICE), (ICE, CORAL), (INK, LILAC), (CORAL, INK)]
+    d.style(f".a,.b{{transform-box:fill-box;transform-origin:center;animation:a {T}s infinite backwards}}.a{{transform:scaleY(0)}}.b{{animation-name:b}}"
+            "@keyframes a{0%,12%{transform:none}15%,92%{transform:scaleY(0)}95%,100%{transform:none}}"
+            "@keyframes b{0%,15%{transform:scaleY(0)}19%,89%{transform:none}92%,100%{transform:scaleY(0)}}")
+    for i, (s, (ground, ink)) in enumerate(zip(hello, looks)):
+        col, row = i % 3, i // 3
+        x, y = 28 + col * 186, 22 + row * 74
+        tail = f"M{x + 22} {y + 50}v22l24 -18z" if (col + row) % 2 == 0 else f"M{x + 150} {y + 50}v22l-24 -18z"
+        wait = f'style="animation-delay:{(col + row * 1.3) * .38:.2f}s"'
+        d.add(rect(x, y, 172, 56, ground, 14), f'<path d="{tail}" fill="{ground}"/>',
+              f'<g class="a" {wait}>', d.text("hello", x + 86, y + 39, 34, "b", ink, "middle"), "</g>",
+              f'<g class="b" {wait}>', word(s, x + 86, y + 38, 24 if len(s) > 10 else 25 if s[0] in "வనന" else 29, ink), "</g>")
+    done(d, "ektasahyog")
 
 
 def vaapsi():
@@ -154,5 +155,5 @@ def quantumbook():
 
 
 if __name__ == "__main__":
-    for make in (dropzone, untangle, kaizen, vaapsi, samjhauta, quantumbook):
+    for make in (dropzone, untangle, ektasahyog, vaapsi, samjhauta, quantumbook):
         make()
