@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/banner.svg" width="100%" alt="Ankan Basu. A product tag with an ink-dot portrait sways on a string: backend engineer, interning at Prosperr.io, B.Tech CSE at LPU, 9.04 CGPA, one of one."></a>
+  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/banner.svg" width="100%" alt="Ankan Basu. A product tag with an ink-dot portrait sways on a string: backend and mobile engineer, interning at Prosperr.io, B.Tech CSE at LPU, 9.04 CGPA, one of one."></a>
 </p>
 
-**I'm a backend engineer who builds for the worst minute of the day:** the sale that just opened, the event that arrived twice, the server that died halfway. I work mostly in Java and Spring Boot, with a soft spot for AI agents that have to prove they're right. I'm interning at [Prosperr.io](https://www.prosperr.io) and open to software engineering roles.
+**I build for the worst minute of the day:** the sale that just opened, the event that arrived twice, the server that died halfway. At [Prosperr.io](https://www.prosperr.io) I work on Android and iOS with React Native, and on the backend with Spring Boot and AWS. On my own time I build backends in Java and AI agents that have to prove they're right. I'm open to software engineering roles.
 
 <p align="center">
   <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/btn-linkedin.svg" width="24%" alt="LinkedIn"></a>
@@ -11,6 +11,10 @@
   <a href="https://codeforces.com/profile/ankanbasu10"><img src="assets/btn-codeforces.svg" width="24%" alt="Codeforces"></a>
 </p>
 
+## The day job
+
+<a href="https://www.prosperr.io"><img src="assets/prosperr.svg" width="100%" alt="Internship at Prosperr.io: Spring Boot on AWS sends data to one React Native codebase, which builds the same screen on Android and iOS"></a>
+
 ## The collection
 
 Every picture acts out what the project does. Click one to open the code.
@@ -18,7 +22,7 @@ Every picture acts out what the project does. Click one to open the code.
 <p align="center">
   <a href="https://github.com/ankan123basu/DropZone"><img src="assets/card-dropzone.svg" width="49%" alt="DropZone: thousands press Buy at once, and it never sells a pair twice"></a>
   <a href="https://github.com/ankan123basu/Untangle"><img src="assets/card-untangle.svg" width="49%" alt="Untangle: support tickets pulled straight, with nothing counted twice"></a>
-  <a href="https://github.com/ankan123basu/EktaSahyog"><img src="assets/card-ektasahyog.svg" width="49%" alt="EktaSahyog: say it once, and friends read it in nine Indian languages"></a>
+  <a href="https://github.com/ankan123basu/EktaSahyog"><img src="assets/card-ektasahyog.svg" width="49%" alt="EktaSahyog: one home for all of India, with artisans, relief projects, stories and chat"></a>
   <a href="https://github.com/ankan123basu/vaapsi-agent"><img src="assets/card-vaapsi.svg" width="49%" alt="Vaapsi: finds failed payments and brings the money back"></a>
   <a href="https://github.com/ankan123basu/Samjhauta"><img src="assets/card-samjhauta.svg" width="49%" alt="Samjhauta: two AI agents haggle for two people until they both agree"></a>
   <a href="https://github.com/ankan123basu/Quantum-Book"><img src="assets/card-quantumbook.svg" width="49%" alt="QuantumBook: a stock exchange in miniature, matching orders as they land"></a>
@@ -28,7 +32,7 @@ Every picture acts out what the project does. Click one to open the code.
 
 - **DropZone** sold exactly 1,000 of 1,000 pairs at 2,000 purchase attempts per second, with p99 latency of 24 to 95 ms on one laptop. It sold exactly 1,000 again each time Kafka, Redis, PostgreSQL, the worker or an API instance was killed mid-sale.
 - **Untangle** lists filtered tickets with a p95 of 5.3 ms at 50 requests per second, and has 443 backend tests.
-- **EktaSahyog** translates live chat into nine Indian languages. I was lead developer and architect in a team of three.
+- **EktaSahyog** brings people from different states together: a marketplace for artisans, shared relief projects, regional stories, and chat that translates into nine Indian languages. I was lead developer and architect in a team of three.
 
 <details>
 <summary><b>Open the stockroom: nine more projects</b></summary>
@@ -48,17 +52,17 @@ Every picture acts out what the project does. Click one to open the code.
 
 </details>
 
-## Crash tested
-
-Good products get smashed before they ship. These are the results of DropZone's real crash tests.
-
-<a href="https://github.com/ankan123basu/DropZone"><img src="assets/crash-test.svg" width="100%" alt="A crash-test weight flattens Kafka, Redis, the worker, one API server and PostgreSQL in turn, each in the middle of a test sale. Every time, exactly 1,000 pairs were sold."></a>
-
 ## The machine
 
 Watch the shelf: the tools each project needs hop down, ride in, and come out as that project.
 
-<img src="assets/workshop.svg" width="100%" alt="A machine that turns tools into projects. On the shelf: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, Linux">
+<img src="assets/workshop.svg" width="100%" alt="A machine that turns tools into projects. On the shelf: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, Linux, AWS, Three.js">
+
+## Crash tested
+
+Good products get smashed before they ship, so every project on the shelf had to take a hit.
+
+<img src="assets/crash-test.svg" width="100%" alt="A crash-test weight flattens all six projects in turn. DropZone: 1,000 of 1,000 pairs sold each time one of its parts was killed. Untangle: the same ticket sent 20 times at once made 1 ticket. EktaSahyog: 1,492 requests a second. Vaapsi: a repeated payment alert was ignored. Samjhauta: no fake deal between two people with no common ground. QuantumBook: 1,000,000 random orders and 0 shares lost.">
 
 ## Receipt and label
 
@@ -69,7 +73,7 @@ Watch the shelf: the tools each project needs hop down, ride in, and come out as
 
 ## Proof of work
 
-<img src="assets/commits.svg" width="100%" alt="One year of GitHub contributions drawn as a barcode, with one bar per day">
+<img src="assets/ride.svg" width="100%" alt="One year of GitHub contributions as a roller coaster. A small train climbs the busy months and rolls through the quiet ones, with the highest hill near the end.">
 
 <details>
 <summary><b>Small print: read before hiring</b></summary>

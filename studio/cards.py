@@ -74,23 +74,44 @@ def untangle():
 
 
 def ektasahyog():
-    d = card("ek", "EktaSahyog", "Say it once, and friends read it", "in nine Indian languages.",
-             "React, Node.js, MongoDB, Socket.IO", LILAC, INK,
-             "Nine chat bubbles say hello, then flip one by one into nine Indian languages.")
-    T = 9
-    hello = ["नमस्ते", "নমস্কার", "வணக்கம்", "నమస్కారం", "नमस्कार", "નમસ્તે", "ನಮಸ್ಕಾರ", "നമസ്കാരം", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ"]
-    looks = [(INK, MINT), (CORAL, INK), (ICE, BLUE), (MINT, INK), (BLUE, ICE), (INK, ICE), (ICE, CORAL), (INK, LILAC), (CORAL, INK)]
-    d.style(f".a,.b{{transform-box:fill-box;transform-origin:center;animation:a {T}s infinite backwards}}.a{{transform:scaleY(0)}}.b{{animation-name:b}}"
-            "@keyframes a{0%,12%{transform:none}15%,92%{transform:scaleY(0)}95%,100%{transform:none}}"
-            "@keyframes b{0%,15%{transform:scaleY(0)}19%,89%{transform:none}92%,100%{transform:scaleY(0)}}")
-    for i, (s, (ground, ink)) in enumerate(zip(hello, looks)):
-        col, row = i % 3, i // 3
-        x, y = 28 + col * 186, 22 + row * 74
-        tail = f"M{x + 22} {y + 50}v22l24 -18z" if (col + row) % 2 == 0 else f"M{x + 150} {y + 50}v22l-24 -18z"
-        wait = f'style="animation-delay:{(col + row * 1.3) * .38:.2f}s"'
-        d.add(rect(x, y, 172, 56, ground, 14), f'<path d="{tail}" fill="{ground}"/>',
-              f'<g class="a" {wait}>', d.text("hello", x + 86, y + 39, 34, "b", ink, "middle"), "</g>",
-              f'<g class="b" {wait}>', word(s, x + 86, y + 38, 24 if len(s) > 10 else 25 if s[0] in "வనന" else 29, ink), "</g>")
+    d = card("ek", "EktaSahyog", "One home for all of India: artisans,", "relief projects, stories and chat.",
+             "React, Node.js, MongoDB, Three.js, Socket.IO", LILAC, INK,
+             "Seven people from different states stand hand in hand and greet each other in their own languages.")
+    T, n, gap = 9, 7, 84
+    folk = [(INK, CORAL, "#8A5A3C", "turban"), (CORAL, ICE, "#B97A50", "bun"), (BLUE, MINT, "#6E4630", "short"), (ICE, CORAL, "#A86C46", "braid"),
+            (INK, MINT, "#C68A5E", "cap"), (MINT, BLUE, "#7C4F35", "bun"), (CORAL, INK, "#9C6240", "short")]
+    hello = ["ਸਤ ਸ੍ਰੀ ਅਕਾਲ", "নমস্কার", "வணக்கம்", "नमस्ते", "નમસ્તે", "నమస్కారం", "നമസ്കാരം"]
+    group = [0, 1, 2, 0, 1, 2, 0]
+    d.style("@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.hop{animation:hop 1.5s ease-in-out infinite}"
+            f"@keyframes say{{0%{{transform:scale(0)}}3%{{transform:scale(1.08)}}5%,30%{{transform:scale(1)}}33%,100%{{transform:scale(0)}}}}.say{{animation:say {T}s infinite backwards}}")
+    d.add(rect(0, 226, W, 5, INK))
+    for i, (cloth, trim, skin, kind) in enumerate(folk):
+        x, g = 48 + i * gap, []
+        wait = f'class="hop" style="animation-delay:{-1.5 + i * .18:.2f}s"'
+        if i < n - 1:
+            g.append(f'<path d="M{x + 14} 142Q{x + 24} 178 {x + 42} 176Q{x + 60} 178 {x + gap - 14} 142" fill="none" stroke="{skin}" stroke-width="10" stroke-linecap="round"/>')
+        long = kind in ("bun", "braid")
+        g.append(f'<path d="M{x - 9} 200V226M{x + 9} 200V226" stroke="{skin}" stroke-width="9"/>')
+        g.append(f'<path d="M{x - 19} 134Q{x} 122 {x + 19} 134L{x + (27 if long else 21)} {216 if long else 204}H{x - (27 if long else 21)}Z" fill="{cloth}"/>')
+        g.append(f'<path d="M{x - 17} 132L{x + 25} 206L{x + 26} 214L{x + 6} 214Z" fill="{trim}"/>' if long else f'<path d="M{x} 138v0M{x} 152v0M{x} 166v0" stroke="{trim}" stroke-width="6" stroke-linecap="round"/><path d="M{x - 9} 130Q{x} 137 {x + 9} 130" fill="none" stroke="{trim}" stroke-width="5"/>')
+        hair = "#1B1210"
+        if kind == "bun":
+            g.append(f'<circle cx="{x}" cy="84" r="9" fill="{hair}"/><circle cx="{x}" cy="104" r="20" fill="{hair}"/>')
+        if kind == "braid":
+            g.append(f'<circle cx="{x}" cy="104" r="20" fill="{hair}"/><path d="M{x + 17} 108Q{x + 25} 130 {x + 19} 152" fill="none" stroke="{hair}" stroke-width="8" stroke-linecap="round"/>')
+        g.append(f'<circle cx="{x}" cy="109" r="17" fill="{skin}"/>')
+        g.append({"turban": f'<path d="M{x - 21} 104Q{x - 22} 80 {x} 80T{x + 21} 104Q{x} 92 {x - 21} 104Z" fill="{trim}"/><path d="M{x - 19} 98Q{x + 4} 84 {x + 16} 88" fill="none" stroke="{cloth}" stroke-width="3"/>',
+                  "cap": f'<path d="M{x - 18} 101L{x - 13} 83H{x + 15}L{x + 18} 101Z" fill="{ICE}"/>',
+                  "short": f'<path d="M{x - 18} 108Q{x - 20} 88 {x} 88T{x + 18} 108Q{x + 10} 97 {x} 99T{x - 18} 108Z" fill="{hair}"/>'}.get(kind, f'<circle cx="{x}" cy="103" r="2.6" fill="{CORAL}"/>'))
+        g.append(f'<path d="M{x - 6} 109h0M{x + 6} 109h0" stroke="{INK}" stroke-width="4" stroke-linecap="round"/><path d="M{x - 5} 116q5 5 10 0" fill="none" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
+        d.add(f"<g {wait}>", *g, "</g>")
+    for i, s in enumerate(hello):
+        x = 48 + i * gap
+        bx = min(max(x - 76, 8), W - 160)
+        base = "" if group[i] == 0 else ".s%d{transform:scale(0)}" % i
+        d.style(f"{base}.s{i}{{transform-origin:{x}px 74px;animation-delay:{group[i] * 3}s}}")
+        d.add(f'<g class="say s{i}">', rect(bx, 12, 152, 48, ICE, 13), f'<path d="M{x - 9} 56L{x} 74L{x + 11} 56Z" fill="{ICE}"/>',
+              word(s, bx + 76, 45, 22 if len(s) > 10 else 24, INK), "</g>")
     done(d, "ektasahyog")
 
 
