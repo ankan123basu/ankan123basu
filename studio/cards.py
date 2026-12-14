@@ -156,25 +156,30 @@ def samjhauta():
     done(d, "samjhauta")
 
 
-def quantumbook():
-    d = card("qb", "QuantumBook", "A stock exchange in miniature,", "matching orders as they land.",
-             "Java, Spring Boot, WebSocket, MongoDB", BLUE, ICE,
-             "Buy and sell orders grow and shrink on both sides of the price.")
-    rng = random.Random(5)
-    for i in range(8):
-        y = 24 + i * 25.5
-        for side, col in ((-1, MINT), (1, CORAL)):
-            sizes = [min(1, (i + 2) / 9 + rng.uniform(-.14, .2)) for _ in range(5)]
-            key = f"b{i}{'l' if side < 0 else 'r'}"
-            stops = "".join(f"{k * 20}%{{transform:scaleX({v:.2f})}}" for k, v in enumerate(sizes + sizes[:1]))
-            d.style(f"@keyframes {key}{{{stops}}}.{key}{{transform-origin:{300 + side * 5}px 0;"
-                    f"animation:{key} {5 + i * .45:.2f}s cubic-bezier(.7,0,.2,1) infinite}}")
-            d.add(f'<g class="{key}">' + rect(300 - 265 if side < 0 else 305, y, 260, 18, col, 3) + "</g>")
-    d.style("@keyframes hit{0%,100%{opacity:1}50%{opacity:.25}}.hit{animation:hit .9s steps(2) infinite}")
-    d.add(f'<g class="hit">{rect(296, 14, 8, 214, ICE, 4)}</g>')
-    done(d, "quantumbook")
+def krishivaani():
+    d = card("kv", "KrishiVaani", "Farmers photograph a sick leaf and", "hear the cure in their own language.",
+             "Python, PyTorch, Flask, JavaScript", BLUE, ICE,
+             "A phone camera scans a pixel-art leaf, finds the sick spots and answers in Hindi.")
+    T, s = 7, 15
+    leaf = ["..........gg..", ".......gggLg..", ".....ggggLgg..", "...gggggLggg..", "..gggxgLgggg..", "..ggxxLggxgg..", ".ggggLggxxg...", ".gggLggggg....", ".ggLggggg.....", "..Lgggg.......", ".L............", "L............."]
+    spots = [(i, j) for j, row in enumerate(leaf) for i, c in enumerate(row) if c == "x"]
+    x0, y0 = 62, 28
+    for ch, col in (("g", MINT), ("x", MINT), ("L", INK)):
+        d.add(f'<path fill="{col}" d="' + "".join(f"M{x0 + i * s} {y0 + j * s}h{s}v{s}h-{s}z" for j, row in enumerate(leaf) for i, c in enumerate(row) if c == ch) + '"/>')
+    d.style(f"@keyframes sick{{0%,24%{{opacity:.35}}27%,32%,37%{{opacity:1}}29%,34%{{opacity:.2}}40%,95%{{opacity:1}}100%{{opacity:.35}}}}.sick{{animation:sick {T}s linear infinite}}"
+            f"@keyframes beam{{0%,6%{{transform:none;opacity:0}}8%{{opacity:1}}34%{{transform:translateY(186px);opacity:1}}36%,100%{{transform:translateY(186px);opacity:0}}}}.beam{{animation:beam {T}s linear infinite}}"
+            f"@keyframes talk{{0%,42%{{transform:scale(0)}}46%{{transform:scale(1.08)}}49%,94%{{transform:scale(1)}}98%,100%{{transform:scale(0)}}}}.talk{{transform-origin:322px 170px;animation:talk {T}s infinite}}"
+            "@keyframes wave2{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}.v{transform-box:fill-box;transform-origin:center;animation:wave2 .7s ease-in-out infinite}")
+    d.add(f'<path class="sick" fill="{CORAL}" d="' + "".join(f"M{x0 + i * s} {y0 + j * s}h{s}v{s}h-{s}z" for i, j in spots) + '"/>')
+    d.add(f'<path d="M36 52V20H68M256 20H288V52M288 188V220H256M68 220H36V188" fill="none" stroke="{ICE}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')
+    d.add(f'<g class="beam">{rect(40, 22, 244, 8, CORAL, 4)}</g>')
+    d.add('<g class="talk">', rect(330, 44, 240, 136, ICE, 18), f'<path d="M336 140L310 176L372 178Z" fill="{ICE}"/>', word("इलाज मिल गया!", 450, 98, 28, INK))
+    for i, hh in enumerate([14, 26, 38, 22, 42, 30, 18, 36, 24, 40, 16, 28]):
+        d.add(f'<rect class="v" style="animation-delay:{-i * .13:.2f}s" x="{362 + i * 15}" y="{146 - hh / 2}" width="8" height="{hh}" rx="4" fill="{CORAL}"/>')
+    d.add("</g>")
+    done(d, "krishivaani")
 
 
 if __name__ == "__main__":
-    for make in (dropzone, untangle, ektasahyog, vaapsi, samjhauta, quantumbook):
+    for make in (dropzone, untangle, ektasahyog, vaapsi, samjhauta, krishivaani):
         make()

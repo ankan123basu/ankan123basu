@@ -52,11 +52,12 @@ def main(photo):
     d.add(d.text("ANKAN", 44, 258, 322, "d", ICE), d.text("BASU", 44, 496, 322, "d", ICE))
 
     # Tape with moving lettering
-    phrase = "one of one   /   no restock   /   tested under load   /   "
+    phrase = "   /   ".join(["sudo hire ankan", "exit code 0", "works on your machine too", "O(1) of 1", "cache me if you can", "it was DNS",
+                             "0 merge conflicts with HR", "there is no place like 127.0.0.1", "git blame coffee", ""])
     pw = measure(phrase, 34, "d", 1)
-    d.style(f"@keyframes tape{{to{{transform:translateX(-{pw:.1f}px)}}}}.tape{{animation:tape 14s linear infinite}}")
+    d.style(f"@keyframes tape{{to{{transform:translateX(-{pw:.1f}px)}}}}.tape{{animation:tape 34s linear infinite}}")
     d.add(f'<g transform="rotate(-2.2 600 586)">{rect(-30, 556, 1270, 58, CORAL)}<g class="tape">'
-          + d.text(phrase * 4, -20, 597, 34, "d", INK, track=1) + "</g></g>")
+          + d.text(phrase * 2, -20, 597, 34, "d", INK, track=1) + "</g></g>")
 
     # Tag geometry: the string hangs from (cx, -30)
     cx, x, y, w, h = 950, 775, 88, 350, 500
@@ -96,8 +97,8 @@ def main(photo):
     # Back
     d.add('<g class="back">', f'<path d="{shape}{hole}" fill="{MINT}" fill-rule="evenodd"/>')
     d.add(d.text("Care", cx, y + 124, 66, "d", anchor="middle"), d.text("instructions", cx, y + 168, 50, "d", anchor="middle"))
-    lines = ["Give one hard problem.", "Add coffee. Keep adding.", "Safe to run at peak load.",
-             "Recovers after a crash.", "Never deploy on Friday."]
+    lines = ["Give one hard problem.", "Pour coffee till it compiles.", "Thread-safe at peak load.",
+             "Retries with backoff.", "Never deploy on Friday."]
     for i, s in enumerate(lines):
         yy = y + 222 + i * 42
         d.add(rect(x + 36, yy - 15, 13, 13, INK, 2), d.text(s, x + 62, yy, 25, "b"))

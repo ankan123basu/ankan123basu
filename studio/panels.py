@@ -1,4 +1,4 @@
-"""The receipt, the composition label, the Prosperr.io panel, the workshop machine, the crash test, the commit roller coaster and the buttons."""
+"""The Prosperr.io panel, the workshop machine and the commit roller coaster."""
 import math
 import re
 import sys
@@ -7,82 +7,12 @@ from datetime import date
 from kit import *
 
 
-def receipt():
-    W, H, T = 590, 780, 16
-    d = Doc(W, H, "Receipt: the journey so far",
-            "Internship at Prosperr.io, B.Tech CSE at LPU with 9.04 CGPA, three hackathon wins, a buildathon project "
-            "built solo in three hours. Total: one engineer.", "r")
-    d.defs.append('<clipPath id="slot"><rect x="0" y="46" width="590" height="734"/></clipPath>')
-    zig = "".join(f"L{550 - i * 17 - 8.5:.1f} 762L{550 - i * 17 - 17:.1f} 748" for i in range(30))
-    paper = f"M40 -20H550V748{zig}Z"
-    stops = [(0, -640), (5, -640), (8, -520), (10, -520), (13, -400), (15, -400), (18, -285), (20, -285),
-             (23, -170), (25, -170), (29, 0), (97, 0), (100, -640)]
-    d.style("@keyframes feed{" + "".join(f"{p}%{{transform:translateY({y}px)}}" for p, y in stops) + "}"
-            f".feed{{animation:feed {T}s linear infinite}}")
-    d.add('<g clip-path="url(#slot)"><g class="feed">', f'<path d="{paper}" fill="{ICE}"/>')
-    d.add(d.text("Receipt", 70, 128, 62, "d"), d.text("for whoever hires me", 72, 160, 24, "r"))
-    items = [("Internship, Prosperr.io", "now", "React Native, Spring Boot, AWS"),
-             ("B.Tech CSE, LPU", "9.04", "CGPA"),
-             ("Hackathon wins", "x3", "sleep not included"),
-             ("Kaizen buildathon, solo", "3 h", "idea to working agent"),
-             ("Projects on this page", "x15", "8 of them in Java")]
-    for i, (a, b, c) in enumerate(items):
-        y = 216 + i * 70
-        d.add(d.text(a, 72, y, 29, "b"), d.text(b, 520, y, 31, "d", BLUE, "end"), d.text(c, 72, y + 25, 20, "r"))
-    d.add(f'<path d="M72 552H520" stroke="{INK}" stroke-width="3" stroke-dasharray="9 7"/>')
-    d.add(d.text("Total", 72, 606, 46, "d"), d.text("1 engineer", 520, 606, 46, "d", CORAL, "end"))
-    d.add(d.text("No refunds. You won't want one.", 72, 642, 23, "b"), barcode("HIRE ANKAN", 72, 664, 448, 52, INK))
-    d.add("</g></g>", rect(10, 14, 570, 42, BLUE, 21), rect(32, 32, 526, 8, INK, 4))
-    d.save("receipt.svg")
-
-
-def composition():
-    W, H = 590, 780
-    d = Doc(W, H, "Composition label: what the projects are made of",
-            "Of 15 projects: TypeScript in 9, Java in 8, Python in 6, JavaScript in 5. Care symbols below.", "m")
-    d.add(rect(20, 14, 550, 752, MINT, 6))
-    stitch = "".join(f"M{40 + i * 26} 34l13 0" for i in range(20))
-    d.add(f'<path d="{stitch}" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
-    d.add(d.text("Made of", 54, 128, 62, "d"), d.text("out of the 15 projects on this page", 56, 160, 24, "r"))
-    for i, (name, n, col) in enumerate([("TypeScript", 9, BLUE), ("Java", 8, CORAL), ("Python", 6, INK), ("JavaScript", 5, "#7A4DFF")]):
-        y = 212 + i * 66
-        d.add(d.text(name, 54, y, 29, "b"), d.text(str(n), 534, y, 31, "d", INK, "end"))
-        for k in range(15):
-            x = 54 + k * 32
-            d.add(rect(x, y + 12, 26, 20, "#FFFFFF", 3, 'fill-opacity=".55"'))
-            if k < n:
-                at = 4 + (i * 9 + k) * 1.1
-                d.style(f"@keyframes c{i}_{k}{{0%,{at:.1f}%{{transform:scaleY(0)}}{at + 2:.1f}%,96%{{transform:scaleY(1)}}100%{{transform:scaleY(0)}}}}"
-                        f".c{i}_{k}{{transform-origin:0 {y + 32}px;animation:c{i}_{k} 12s infinite}}")
-                d.add(f'<g class="c{i}_{k}">{rect(x, y + 12, 26, 20, col, 3)}</g>')
-    d.add(f'<path d="M54 484H536" stroke="{INK}" stroke-width="3"/>')
-    d.style("@keyframes wave{to{transform:translateX(-36px)}}.wave{animation:wave 1.6s linear infinite}")
-    d.defs.append('<clipPath id="tub"><path d="M62 506H146L136 570H72Z"/></clipPath>')
-    ln = f'fill="none" stroke="{INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"'
-    wave = "M20 530" + "q9 -12 18 0t18 0" * 5
-    care = [
-        (f'<g clip-path="url(#tub)"><path class="wave" d="{wave}V580H20Z" fill="{BLUE}"/></g><path d="M58 506L72 570H136L150 506" {ln}/>',
-         "Works under", "pressure"),
-        (f'<path d="M326 570L364 504L402 570ZM346 512L382 572M382 512L346 572" {ln}/>', "Do not deploy", "on Fridays"),
-        (f'<g transform="translate(0 108)"><rect x="66" y="504" width="70" height="66" rx="3" {ln}/>'
-         f'<circle cx="101" cy="537" r="22" {ln}/><circle cx="101" cy="537" r="5" fill="{INK}"/></g>', "Dries out", "without coffee"),
-        (f'<g transform="translate(0 108)"><path d="M322 568H402L390 524H350Q324 534 322 568M350 524V508H392" {ln}/></g>',
-         "Irons out bugs", "on medium heat"),
-    ]
-    for i, (art, a, b) in enumerate(care):
-        x, y = (168, 535) if i % 2 == 0 else (420, 535)
-        y += 108 * (i // 2)
-        d.add(art, d.text(a, x, y, 23, "b"), d.text(b, x, y + 27, 23, "b"))
-    d.add(d.text("Made in India", 54, 734, 24, "r"))
-    d.save("composition.svg")
-
-
 LOGOS = ("java spring hibernate kafka redis postgres mysql mongodb nodejs express fastapi ts "
-         "js python react nextjs tailwind docker jenkins actions nginx prometheus grafana linux aws three").split()
+         "js python react nextjs tailwind docker jenkins actions nginx prometheus grafana linux aws three flask pytorch").split()
 BUILDS = [("Prosperr.io", BLUE, ICE, "react java spring aws"),
           ("DropZone", CORAL, INK, "java spring kafka redis postgres"), ("Untangle", MINT, INK, "java spring postgres react grafana"),
           ("EktaSahyog", ICE, INK, "react nodejs express mongodb three"), ("Vaapsi", INK, ICE, "python fastapi java react ts"),
-          ("Samjhauta", CORAL, INK, "python fastapi nextjs react ts"), ("QuantumBook", MINT, INK, "java spring mongodb react nginx")]
+          ("Samjhauta", CORAL, INK, "python fastapi nextjs react ts"), ("KrishiVaani", MINT, INK, "python flask pytorch js docker")]
 
 
 def logos(*files):
@@ -107,15 +37,15 @@ def workshop(icons):
     W, H, D = 1200, 640, 7
     T = D * len(BUILDS)
     d = Doc(W, H, "The machine: tools go in, projects come out",
-            "26 logos stand on two shelves: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, "
+            "28 logos stand on two shelves: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, "
             "FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, "
-            "Grafana, Linux, AWS and Three.js. The ones each project uses ride a belt into a machine, and the finished project comes out in a box.", "w")
+            "Grafana, Linux, AWS, Three.js, Flask and PyTorch. The ones each project uses ride a belt into a machine, and the finished project comes out in a box.", "w")
     for i, p in enumerate(icons.values()):
-        d.defs.append(f'<g id="logo{i}"><g transform="scale(.275)">{p}</g></g>')
+        d.defs.append(f'<g id="logo{i}"><g transform="scale(.262)">{p}</g></g>')
     d.defs.append('<clipPath id="wc"><rect width="1200" height="640" rx="22"/></clipPath>')
     d.add('<g clip-path="url(#wc)">', rect(0, 0, W, H, LILAC))
     pc = lambda s: f"{s / T * 100:.2f}%"
-    slot = lambda i: (24 + i % 13 * 90, 25 + i // 13 * 104)
+    slot = lambda i: (24 + i % 14 * 83.5, 29 + i // 14 * 104)
     for y in (98, 202):
         d.add(rect(14, y, W - 28, 10, INK, 3))
     # shelf: a logo fades while its copy is away at work
@@ -155,7 +85,7 @@ def workshop(icons):
               rect(772, BY - 116, 32, 44, ink, 0, 'opacity=".9"'), d.text(name, 788, BY - 24, 40, "d", ink, "middle"), "</g>")
         for j, logo in enumerate(uses.split()):
             i = LOGOS.index(logo)
-            (x, y), gx, gy = slot(i), 36 + j * 112, BY - 70
+            (x, y), gx, gy = slot(i), 36 + j * 112, BY - 67
             up, land = s + .15 + j * .13, s + 1.15 + j * .13
             gone = land + (770 - gx) / SPEED
             d.style(f"@keyframes x{k}{j}{{0%,{pc(up)}{{transform:translateX({x}px)}}{pc(land)}{{transform:translateX({gx}px)}}{pc(gone)},100%{{transform:translateX(770px)}}}}"
@@ -193,56 +123,6 @@ def workshop(icons):
         d.add(f'<g class="{c}" fill="{MINT if r == 40 else CORAL}"><circle cx="{cx}" cy="{cy}" r="{r}"/>{cogs}<circle cx="{cx}" cy="{cy}" r="{r * .36:.0f}" fill="{BLUE}"/></g>')
     d.add(d.text("Ankan", 876, 532, 32, "d", ICE, "end"), "</g></g>")
     d.save("workshop.svg")
-
-
-def crash():
-    """One real test per project.
-
-    DropZone: scripts/chaos.ps1. Untangle: ConcurrencyIntegrationTest. EktaSahyog: lowest rate in scripts/benchmark-load.js.
-    Vaapsi: test_webhooks.py. Samjhauta: test_infeasible_session_escalates. QuantumBook: one million random orders from
-    eight threads into OrderBook, checked share by share.
-    """
-    W, H, S = 1200, 600, 3
-    tests = [("DropZone", "Five parts killed,", "one sale for each", "1,000 of 1,000 sold"),
-             ("Untangle", "One ticket sent 20", "times at once", "1 ticket made"),
-             ("EktaSahyog", "50 connections,", "nonstop requests", "1,492 a second"),
-             ("Vaapsi", "Same payment", "alert sent twice", "Second ignored"),
-             ("Samjhauta", "Two people with", "no common ground", "No fake deal"),
-             ("QuantumBook", "1,000,000 random", "orders, 8 threads", "0 shares lost")]
-    T = S * len(tests)
-    d = Doc(W, H, "Crash test: all six projects", "A crash-test weight flattens each project in turn. " + " ".join(f"{n}: {a} {b}: {r}." for n, a, b, r in tests), "x")
-    d.defs.append('<clipPath id="xc"><rect width="1200" height="600" rx="22"/></clipPath><clipPath id="xr"><rect x="-60" y="152" width="120" height="448"/></clipPath>')
-    d.add('<g clip-path="url(#xc)">', rect(0, 0, W, H, CORAL))
-    d.add(d.text("I tried to break all six", 48, 76, 56, "d"),
-          d.text("What I threw at each project, and what came out the other side.", 49, 112, 25, "r"))
-    d.add(rect(0, 142, W, 12, INK))
-    pc = lambda s: f"{s / T * 100:.2f}%"
-    cx = lambda i: 110 + i * 196
-    GY, BH = 412, 108
-    d.add(rect(0, GY, W, 188, INK))
-    d.add('<path d="' + "".join(f"M{x} {GY}h22l-14 14h-22z" for x in range(-10, 1230, 44)) + f'" fill="{ICE}"/>')
-    tx = ty = ""
-    for i, (name, a, b, out) in enumerate(tests):
-        s, x = i * S, cx(i)
-        hit, back = s + 1.0, s + 2.9
-        d.style(f"@keyframes h{i}{{0%,{pc(hit)}{{transform:none}}{pc(hit + .07)}{{transform:scale(1.16,.2)}}{pc(hit + .2)},{pc(back)}{{transform:scale(1.12,.26);animation-timing-function:cubic-bezier(.2,1.9,.4,1)}}"
-                f"{pc(back + .09) if i == len(tests) - 1 else pc(back + .5)},100%{{transform:none}}}}.h{i}{{transform-origin:{x}px {GY}px;animation:h{i} {T}s linear infinite}}")
-        d.add(f'<g class="h{i}">', rect(x - 86, GY - BH, 172, BH, BLUE, 10), rect(x - 86, GY - BH, 172, 22, INK, 10),
-              f'<circle cx="{x - 68}" cy="{GY - BH + 11}" r="5" fill="{MINT}"/>', d.text(name, x, GY - 30, 34, "d", ICE, "middle"), "</g>")
-        d.add(d.text(a, x, 462, 22, "b", ICE, "middle"), d.text(b, x, 488, 22, "b", ICE, "middle"))
-        d.style(f"@keyframes r{i}{{0%,{pc(hit)}{{transform:none}}{pc(hit + .15)}{{transform:scale(1.1)}}{pc(hit + .5)},100%{{transform:none}}}}"
-                f".r{i}{{transform-origin:{x}px 540px;animation:r{i} {T}s ease-out infinite}}")
-        d.add(f'<g class="r{i}">', rect(x - 92, 514, 184, 52, MINT, 26), d.text(out, x, 549, 28, "d", INK, "middle"), "</g>")
-        tx += f"{pc(s) if i == 0 else pc(s + .55)},{pc(s + 2.2)}{{transform:translateX({x}px)}}"
-        ty += (f"{pc(s)},{pc(s + .7)}{{transform:none;animation-timing-function:cubic-bezier(.6,0,1,.6)}}{pc(hit + .07)},{pc(hit + .35)}{{transform:translateY(144px);animation-timing-function:ease-in-out}}"
-               f"{pc(s + 2.0)}{{transform:none}}")
-    d.style(f"@keyframes tx{{{tx}100%{{transform:translateX({cx(0)}px)}}}}@keyframes ty{{{ty}100%{{transform:none}}}}"
-            f".tx{{transform:translateX({cx(0)}px);animation:tx {T}s cubic-bezier(.5,0,.3,1) infinite}}.ty{{animation:ty {T}s linear infinite}}")
-    r = 44
-    target = (f'<circle cy="204" r="{r}" fill="{ICE}"/><path d="M0 204V{204 - r}A{r} {r} 0 0 1 {r} 204ZM0 204V{204 + r}A{r} {r} 0 0 1 -{r} 204Z" fill="{INK}"/>'
-              f'<circle cy="204" r="{r}" fill="none" stroke="{INK}" stroke-width="7"/>')
-    d.add('<g class="tx">', f'<g clip-path="url(#xr)"><g class="ty">{rect(-4, -60, 8, 224, INK)}{target}</g></g>', rect(-34, 136, 68, 24, INK, 6), "</g></g>")
-    d.save("crash-test.svg")
 
 
 def prosperr(icons):
@@ -384,16 +264,6 @@ def ride(page):
     d.save("ride.svg")
 
 
-def buttons():
-    for name, label, sub, ground, ink in [
-            ("linkedin", "LinkedIn", "say hello", BLUE, ICE), ("email", "Email", "send a hard problem", CORAL, INK),
-            ("leetcode", "LeetCode", "watch me practise", MINT, INK), ("codeforces", "Codeforces", "timed rounds", LILAC, INK)]:
-        d = Doc(290, 110, label, f"{label}: {sub}", "b")
-        d.add(f'<path d="M30 0H276a14 14 0 0 1 14 14V96a14 14 0 0 1-14 14H30L0 80V30ZM30 44a11 11 0 1 0 0 22a11 11 0 1 0 0-22Z" fill="{ground}" fill-rule="evenodd"/>')
-        d.add(d.text(label, 58, 58, 42, "d", ink), d.text(sub, 59, 86, 21, "r", ink))
-        d.save(f"btn-{name}.svg")
-
-
 if __name__ == "__main__":
     icons = logos(sys.argv[1], sys.argv[2])
-    receipt(), composition(), prosperr(icons), workshop(icons), crash(), ride(sys.argv[3]), buttons()
+    prosperr(icons), workshop(icons), ride(sys.argv[3])
