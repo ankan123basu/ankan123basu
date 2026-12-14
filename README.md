@@ -37,7 +37,7 @@ Every picture acts out what the project does. Click one to open the code.
 - **BookMyCampus** gives a slot to exactly one person when 500 try at the same moment ([live](https://book-my-campus-ab.vercel.app)). Built with Ankit Basu: I made its AI assistant, Campus Copilot, and wrote test suites for nine modules.
 
 <details>
-<summary><b>Open the stockroom: eleven more projects</b></summary>
+<summary><b>Open the stockroom: thirteen more projects</b></summary>
 <br>
 
 | Project | What it does | Built with |
@@ -53,6 +53,8 @@ Every picture acts out what the project does. Click one to open the code.
 | [LifeGrid](https://github.com/ankan123basu/LifeGrid) | Emergency blood network with live stock and donor matching | Next.js, FastAPI, MongoDB |
 | [Kaizen](https://github.com/ankan123basu/Kaizen-Buildathon) | AI agent that learns from its failures: 20% to 70% on 10 unseen tickets, built solo in 3 hours | TypeScript, Python |
 | [DarkShield](https://github.com/ankan123basu/DARK-SHIELD) | Security operations dashboard with an AI analyst | Java, Spring Boot, React |
+| [CPUXpert](https://github.com/ankan123basu/CPUXpert) | Simulates six ways a CPU can share its time, and recommends the best one for the job | Python, scikit-learn |
+| [Virus Vector](https://github.com/ankan123basu/Virus_Vector_Game) | Puzzle game where you play the virus infecting a maze | Java, Swing |
 
 </details>
 
@@ -70,7 +72,7 @@ Each of the six projects above had to survive something nasty. Six rounds, six r
 
 ## Bag check
 
-<img src="assets/bag-check.svg" width="100%" alt="An airport X-ray of a backpack. Inside: an SDE internship at Prosperr.io with React Native, Spring Boot and AWS; a B.Tech CSE degree from LPU with 9.04 CGPA; 3 hackathon wins; 17 projects, with TypeScript in 10, Java in 8, Python in 8 and JavaScript in 6; Kaizen, built solo in 3 hours; too much coffee; and a rubber duck. Verdict: cleared for hire.">
+<img src="assets/bag-check.svg" width="100%" alt="An airport X-ray of a backpack. Inside: an SDE internship at Prosperr.io with React Native, Spring Boot and AWS; a B.Tech CSE degree from LPU with 9.04 CGPA; 3 hackathon wins; 30+ projects in TypeScript, Java, Python and JavaScript; Kaizen, built solo in 3 hours; too much coffee; and a rubber duck. Verdict: cleared for hire.">
 
 ## Proof of work
 

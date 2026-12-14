@@ -259,7 +259,7 @@ def bag(langs, projects):
     """An airport X-ray of one backpack. It replaces the CV part of the page."""
     W, H, T = 1200, 690, 12
     report = [("Phone", "SDE Intern at Prosperr.io", "React Native, Spring Boot, AWS", MINT), ("Scroll", "B.Tech CSE, LPU, 9.04 CGPA", "genuine, held up to the light", YELLOW),
-              ("Metal", "3 hackathon wins", "set off the alarm three times", CORAL), ("Laptop", f"{projects} projects", ", ".join(f"{n} in {c}" for n, c in langs), LILAC),
+              ("Metal", "3 hackathon wins", "set off the alarm three times", CORAL), ("Laptop", projects, "in " + ", ".join(n for n, _ in langs[:-1]) + " and " + langs[-1][0], LILAC),
               ("Timer", "Kaizen, built solo in 3 hours", "not a bomb, only a deadline", CORAL), ("Liquid", "Coffee, well over 100 ml", "declared as fuel", YELLOW),
               ("Animal", "Rubber duck", "senior debugger, flies free", MINT)]
     d = Doc(W, H, "Bag check: what the X-ray found in my backpack", " ".join(f"{i + 1}. {b}: {c}." for i, (a, b, c, _) in enumerate(report)) + " Verdict: cleared for hire.", "k")
@@ -321,4 +321,4 @@ def bag(langs, projects):
 if __name__ == "__main__":
     cabinets()
     boss()
-    bag([("TypeScript", 10), ("Java", 8), ("Python", 8), ("JavaScript", 6)], 17)
+    bag([("TypeScript", 10), ("Java", 9), ("Python", 9), ("JavaScript", 6)], "30+ projects")
