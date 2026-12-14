@@ -38,7 +38,7 @@ def portrait(path, x, y, w, pitch=4.7):
 
 
 def main(photo):
-    d = Doc(1200, 640, "Ankan Basu, backend and mobile engineer, one of one",
+    d = Doc(1200, 640, "Ankan Basu, SDE Intern at Prosperr.io, one of one",
             "The name Ankan Basu in huge letters next to a product tag with an ink-dot portrait. The tag sways on a "
             "string, then flips to show care instructions.", "h")
     d.add(rect(0, 0, 1200, 640, BLUE, 22))
@@ -83,8 +83,8 @@ def main(photo):
     d.add(f'<g clip-path="url(#photo)"><g transform="translate({x + 72} {y + 60})" stroke="{INK}" '
           f'stroke-linecap="round">{dots}</g></g>')
     d.add(d.text("Ankan Basu", x + 26, y + 344, 46, "d"))
-    d.add(d.text("Backend and mobile", x + 26, y + 371, 23, "r"))
-    for i, (a, b) in enumerate([("Now at", "Prosperr.io, intern"), ("From", "LPU, CSE, 9.04 CGPA")]):
+    d.add(d.text("SDE Intern", x + 26, y + 371, 23, "r"))
+    for i, (a, b) in enumerate([("Now at", "Prosperr.io"), ("From", "LPU, CSE, 9.04 CGPA")]):
         yy = y + 405 + i * 26
         d.add(d.text(a, x + 26, yy, 20, "r", BLUE), d.text(b, x + 92, yy, 20, "b"))
     d.add(barcode("ANKAN123BASU", x + 26, y + 446, 298, 34, INK))

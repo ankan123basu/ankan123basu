@@ -8,11 +8,11 @@ from kit import *
 
 
 LOGOS = ("java spring hibernate kafka redis postgres mysql mongodb nodejs express fastapi ts "
-         "js python react nextjs tailwind docker jenkins actions nginx prometheus grafana linux aws three flask pytorch").split()
+         "js python react nextjs tailwind docker jenkins actions nginx prometheus grafana linux aws three flask pytorch django vercel").split()
 BUILDS = [("Prosperr.io", BLUE, ICE, "react java spring aws"),
-          ("DropZone", CORAL, INK, "java spring kafka redis postgres"), ("Untangle", MINT, INK, "java spring postgres react grafana"),
-          ("EktaSahyog", ICE, INK, "react nodejs express mongodb three"), ("Vaapsi", INK, ICE, "python fastapi java react ts"),
-          ("Samjhauta", CORAL, INK, "python fastapi nextjs react ts"), ("KrishiVaani", MINT, INK, "python flask pytorch js docker")]
+          ("DropZone", CORAL, INK, "java spring kafka redis postgres"), ("KrishiVaani", ICE, INK, "python flask pytorch js docker"),
+          ("Untangle", MINT, INK, "java spring postgres react grafana"), ("EktaSahyog", CORAL, INK, "react nodejs express mongodb three"),
+          ("Vaapsi", INK, ICE, "python fastapi java react ts"), ("BookMyCampus", MINT, INK, "python django postgres react ts")]
 
 
 def logos(*files):
@@ -37,15 +37,15 @@ def workshop(icons):
     W, H, D = 1200, 640, 7
     T = D * len(BUILDS)
     d = Doc(W, H, "The machine: tools go in, projects come out",
-            "28 logos stand on two shelves: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, "
+            "30 logos stand on two shelves: Java, Spring, Hibernate, Kafka, Redis, PostgreSQL, MySQL, MongoDB, Node.js, Express, "
             "FastAPI, TypeScript, JavaScript, Python, React, Next.js, Tailwind, Docker, Jenkins, GitHub Actions, Nginx, Prometheus, "
-            "Grafana, Linux, AWS, Three.js, Flask and PyTorch. The ones each project uses ride a belt into a machine, and the finished project comes out in a box.", "w")
+            "Grafana, Linux, AWS, Three.js, Flask, PyTorch, Django and Vercel. The ones each project uses ride a belt into a machine, and the finished project comes out in a box.", "w")
     for i, p in enumerate(icons.values()):
         d.defs.append(f'<g id="logo{i}"><g transform="scale(.262)">{p}</g></g>')
     d.defs.append('<clipPath id="wc"><rect width="1200" height="640" rx="22"/></clipPath>')
     d.add('<g clip-path="url(#wc)">', rect(0, 0, W, H, LILAC))
     pc = lambda s: f"{s / T * 100:.2f}%"
-    slot = lambda i: (24 + i % 14 * 83.5, 29 + i // 14 * 104)
+    slot = lambda i: (21 + i % 15 * 78, 29 + i // 15 * 104)
     for y in (98, 202):
         d.add(rect(14, y, W - 28, 10, INK, 3))
     # shelf: a logo fades while its copy is away at work
@@ -82,7 +82,7 @@ def workshop(icons):
             cut = f"0%{{transform:translateX({at(T):.0f}px)}}{pc(t1 - T)}{{transform:translateX(530px)}}{pc(t1 - T + .01)},{pc(t0)}{{transform:none}}100%{{transform:translateX({at(T):.0f}px)}}"
         d.style(f"@keyframes p{k}{{{cut}}}.p{k}{{animation:p{k} {T}s linear infinite}}")
         d.add(f'<g class="p{k}">', rect(690, BY - 116, 196, 116, ground, 6), rect(690, BY - 116, 196, 26, "#FFFFFF", 6, 'opacity=".28"'),
-              rect(772, BY - 116, 32, 44, ink, 0, 'opacity=".9"'), d.text(name, 788, BY - 24, 40, "d", ink, "middle"), "</g>")
+              rect(772, BY - 116, 32, 44, ink, 0, 'opacity=".9"'), d.text(name, 788, BY - 24, 40 if len(name) < 12 else 36, "d", ink, "middle"), "</g>")
         for j, logo in enumerate(uses.split()):
             i = LOGOS.index(logo)
             (x, y), gx, gy = slot(i), 36 + j * 112, BY - 67
@@ -116,7 +116,7 @@ def workshop(icons):
         s = k * D
         d.style(f"@keyframes n{k}{{0%,{pc(s)}{{opacity:0}}{pc(s + .02)},{pc(s + D - .02)}{{opacity:1}}{pc(s + D)},100%{{opacity:0}}}}"
                 f".n{k}{{opacity:{int(k == 0)};animation:n{k} {T}s step-end infinite}}")
-        d.add(f'<g class="n{k}">' + d.text(name, 790, 396, 41, "d", MINT, "middle") + "</g>")
+        d.add(f'<g class="n{k}">' + d.text(name, 790, 396, 41 if len(name) < 12 else 38, "d", MINT, "middle") + "</g>")
     for cx, cy, r, c in ((744, 478, 40, "t t2"), (816, 464, 28, "t t2 t3")):
         n = 8 if r == 40 else 6
         cogs = "".join(f'<rect x="{cx - 7}" y="{cy - r - 9}" width="14" height="20" rx="3" transform="rotate({q * 360 / n} {cx} {cy})"/>' for q in range(n))
@@ -135,7 +135,7 @@ def prosperr(icons):
     logo = lambda name, x, y, size: f'<use href="#pl{name}" transform="translate({x} {y}) scale({size / 256:.3f})"/>'
     d.defs.append('<clipPath id="oc"><rect width="1200" height="500" rx="22"/></clipPath>')
     d.add('<g clip-path="url(#oc)">', rect(0, 0, W, H, MINT))
-    d.add(d.text("Now building at Prosperr.io", 48, 78, 56, "d"), d.text("Intern on a tax and wealth app for salaried Indians.", 49, 114, 25, "r"))
+    d.add(d.text("Now building at Prosperr.io", 48, 78, 56, "d"), d.text("SDE Intern on a tax and wealth app for salaried Indians.", 49, 114, 25, "r"))
     # cables, with packets running along them
     d.style("@keyframes run{to{stroke-dashoffset:-64}}.run{animation:run .9s linear infinite}")
     for p in ("M330 310H500", "M620 310C700 310 690 270 780 270", "M620 310C760 310 800 400 990 400"):

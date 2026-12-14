@@ -4,6 +4,8 @@ import random
 
 from kit import *
 
+YELLOW = "#FFF3B8"
+
 W, H, ART = 600, 420, 236  # the art sits above y = ART
 
 
@@ -133,27 +135,45 @@ def vaapsi():
     done(d, "vaapsi")
 
 
-def samjhauta():
-    d = card("sa", "Samjhauta", "Two AI agents haggle for two", "people until they both agree.",
-             "Python, FastAPI, Next.js, WebSocket", ICE, INK,
-             "Two offers start far apart and step towards each other until they meet.")
-    T, n = 8, 7
-    top = bot = ""
-    for i in range(n + 1):
-        x, g = 30 + i * 62, 92 * (1 - (i / n) ** .8)
-        step = f"{'M' if i == 0 else 'H'}{x}" + (f" {{}}" if i == 0 else "V{}")
-        top += step.format(f"{124 - g:.0f}")
-        bot += step.format(f"{124 + g:.0f}")
-    d.style(f"@keyframes off{{0%,4%{{stroke-dashoffset:1}}60%,93%{{stroke-dashoffset:0}}100%{{stroke-dashoffset:1}}}}"
-            f".off{{stroke-dasharray:1 1;animation:off {T}s cubic-bezier(.3,.1,.4,1) infinite}}"
-            f"@keyframes deal{{0%,58%{{transform:scale(0)}}64%{{transform:scale(1.2)}}68%,93%{{transform:scale(1)}}98%,100%{{transform:scale(0)}}}}"
-            f".deal{{transform-origin:514px 124px;animation:deal {T}s infinite}}")
-    for p, c in ((top, CORAL), (bot, BLUE)):
-        d.add(f'<path class="off" pathLength="1" d="{p}" fill="none" stroke="{c}" stroke-width="15" stroke-linejoin="round"/>')
-    d.add(d.text("asks", 34, 78, 27, "b", CORAL), d.text("offers", 34, 190, 27, "b", BLUE))
-    d.add('<g class="deal">', f'<circle cx="514" cy="124" r="62" fill="{INK}"/>',
-          d.text("deal", 514, 139, 48, "d", MINT, "middle"), "</g>")
-    done(d, "samjhauta")
+def bookmycampus():
+    d = card("bm", "BookMyCampus", "Labs, halls and courts, booked online.", "500 people click, one gets the slot.",
+             "Django, PostgreSQL, React, TypeScript", ICE, INK,
+             "A crowd of mouse pointers races for one free slot on a room timetable. One wins and gets a pass, the rest bounce off.")
+    T, rng = 7, random.Random(4)
+    x0, y0, cw, ch = 34, 24, 62, 38
+    free = (2, 2)
+    taken = {(0, 0): BLUE, (1, 0): BLUE, (3, 0): LILAC, (4, 1): CORAL, (0, 2): LILAC, (1, 3): CORAL, (2, 3): CORAL, (4, 3): BLUE, (3, 4): LILAC, (0, 4): BLUE, (1, 1): LILAC, (3, 2): BLUE}
+    for i in range(5):
+        for j in range(5):
+            c = taken.get((i, j), "#FFFFFF")
+            d.add(rect(x0 + i * cw, y0 + j * ch, cw - 6, ch - 6, c, 6))
+    fx, fy = x0 + free[0] * cw, y0 + free[1] * ch
+    cx, cy = fx + 28, fy + 16
+    d.style(f"@keyframes slot{{0%,30%{{fill:{YELLOW}}}33%,96%{{fill:{MINT}}}100%{{fill:{YELLOW}}}}}.slot{{animation:slot {T}s linear infinite}}"
+            f"@keyframes yes{{0%,31%{{transform:scale(0)}}36%{{transform:scale(1.3)}}39%,95%{{transform:scale(1)}}98%,100%{{transform:scale(0)}}}}.yes{{transform-origin:{cx}px {cy}px;animation:yes {T}s infinite}}"
+            f"@keyframes pass{{0%,42%{{transform:translateY(-190px)}}54%,94%{{transform:none}}100%{{transform:translateY(-190px)}}}}.pass{{animation:pass {T}s cubic-bezier(.3,.9,.3,1.1) infinite}}")
+    d.add(f'<rect class="slot" x="{fx - 3}" y="{fy - 3}" width="{cw}" height="{ch}" rx="8" fill="{MINT}" stroke="{INK}" stroke-width="5"/>')
+    d.add(f'<path class="yes" d="M{cx - 13} {cy + 1}l9 9l17 -19" fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')
+    arrow = "M0 0V25L6.5 19L11 29L16 27L11.5 17.5H20Z"
+    n = 16
+    for i in range(n):
+        ang = i / n * math.tau + rng.uniform(-.15, .15)
+        r0, r1 = rng.uniform(170, 260), rng.uniform(95, 135)
+        a0, a1 = [(cx + math.cos(ang) * r, cy + math.sin(ang) * r * .8) for r in (r0, r1)]
+        near = (cx + math.cos(ang) * 20 - 6, cy + math.sin(ang) * 13 - 6)
+        hit = 26 + rng.uniform(0, 5) if i else 25
+        rest = "0" if i else "1"
+        end = f"transform:translate({a1[0]:.0f}px,{a1[1]:.0f}px) rotate({rng.choice([-1, 1]) * rng.randint(80, 220)}deg);opacity:0" if i else f"transform:translate({cx + 12:.0f}px,{cy + 6:.0f}px);opacity:1"
+        d.style(f"@keyframes c{i}{{0%,5%{{transform:translate({a0[0]:.0f}px,{a0[1]:.0f}px);opacity:0}}9%{{opacity:1}}{hit:.1f}%,31%{{transform:translate({near[0]:.0f}px,{near[1]:.0f}px);opacity:1}}"
+                f"44%,92%{{{end}}}100%{{transform:translate({a0[0]:.0f}px,{a0[1]:.0f}px);opacity:0}}}}.c{i}{{opacity:{rest};transform:translate({cx + 12:.0f}px,{cy + 6:.0f}px);animation:c{i} {T}s cubic-bezier(.4,0,.3,1) infinite}}")
+        d.add(f'<path class="c{i}" d="{arrow}" fill="{INK if i else CORAL}" stroke="#FFFFFF" stroke-width="2.5"/>')
+    # the pass slides out of a slot
+    d.defs.append('<clipPath id="bmp"><rect x="370" y="30" width="220" height="210"/></clipPath>')
+    qr = "".join(f"M{446 + i * 7} {66 + j * 7}h7v7h-7z" for i in range(13) for j in range(13) if not ((i < 5 and j < 5) or (i > 7 and j < 5) or (i < 5 and j > 7)) and rng.random() < .5)
+    eyes = "".join(f'{rect(446 + i, 66 + j, 28, 28, INK)}{rect(450 + i, 70 + j, 20, 20, "#FFFFFF")}{rect(454 + i, 74 + j, 12, 12, INK)}' for i, j in ((0, 0), (63, 0), (0, 63)))
+    d.add('<g clip-path="url(#bmp)"><g class="pass">', f'<path d="M404 30H580V150a10 10 0 0 0 0 20V218H404V170a10 10 0 0 0 0 -20Z" fill="{CORAL}"/>', rect(436, 56, 111, 111, "#FFFFFF", 6), f'<path d="{qr}" fill="{INK}"/>', eyes,
+          d.text("You're in", 492, 203, 36, "d", INK, "middle"), "</g></g>", rect(388, 18, 208, 18, INK, 9))
+    done(d, "bookmycampus")
 
 
 def krishivaani():
@@ -181,5 +201,5 @@ def krishivaani():
 
 
 if __name__ == "__main__":
-    for make in (dropzone, untangle, ektasahyog, vaapsi, samjhauta, krishivaani):
+    for make in (dropzone, krishivaani, untangle, ektasahyog, vaapsi, bookmycampus):
         make()

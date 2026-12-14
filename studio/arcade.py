@@ -163,9 +163,11 @@ def twins(d):
     return one(46, MINT, .55) + one(-40, MINT, 1)
 
 
-def padlock(d):
-    return (f'<path d="M-48 -130V-176a48 48 0 0 1 96 0V-130" fill="none" stroke="{ICE}" stroke-width="22"/>{rect(-92, -142, 184, 142, YELLOW, 22)}'
-            + eyes(0, -96, 36, 18, -5, "#FFFFFF") + brows(0, -122, 36, 30) + f'<circle cx="0" cy="-52" r="12" fill="{INK}"/><path d="M-7 -48L-12 -18H12L7 -48Z" fill="{INK}"/>')
+def clicks(d):
+    arrow = "M0 0V150L38 116L64 176L94 163L68 104H118Z"
+    small = "".join(f'<path transform="translate({x} {y}) rotate({r}) scale(.27)" d="{arrow}" fill="{c}" stroke="{INK}" stroke-width="14" stroke-linejoin="round"/>'
+                    for x, y, r, c in ((-128, -60, -20, MINT), (-104, -170, 10, YELLOW), (-60, -236, -8, LILAC), (70, -232, 14, MINT), (104, -150, -14, LILAC), (112, -64, 12, YELLOW), (-70, -40, 4, LILAC), (62, -34, -10, MINT)))
+    return small + f'<path transform="translate(-52 -206) scale(1.12)" d="{arrow}" fill="{ICE}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>' + eyes(-14, -112, 16, 12, -3, "#FFFFFF") + brows(-14, -130, 16, 20) + f'<path d="M-30 -84q16 -12 32 0" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
 
 
 def outage(d):
@@ -178,14 +180,14 @@ def boss():
     """Six rounds. Every result is real.
 
     DropZone: scripts/chaos.ps1. Untangle: ConcurrencyIntegrationTest. EktaSahyog: lowest rate in scripts/benchmark-load.js.
-    Vaapsi: test_webhooks.py. Samjhauta: test_infeasible_session_escalates. KrishiVaani: test_mandi_failure_serves_last_good_copy.
+    Vaapsi: test_webhooks.py. BookMyCampus: test_concurrency.py. KrishiVaani: test_mandi_failure_serves_last_good_copy.
     """
     rounds = [("DropZone", "Sir Kill-9", reaper, "SIGKILL!", "Kills five parts,", "one sale for each", "1,000 of 1,000 sold", MINT, INK),
+              ("KrishiVaani", "Error 503", outage, "OFFLINE!", "The market price", "site goes down", "Prices still shown", YELLOW, INK),
               ("Untangle", "The Clone Army", clones, "x20!", "Sends one ticket", "20 times at once", "1 ticket made", BLUE, ICE),
               ("EktaSahyog", "The Stampede", swarm, "FLOOD!", "50 connections,", "no breaks", "1,492 a second", ICE, INK),
               ("Vaapsi", "Déjà Vu", twins, "AGAIN!", "Sends the same", "payment alert twice", "Second ignored", LILAC, INK),
-              ("Samjhauta", "The Deadlock", padlock, "NO DEAL!", "Two people with no", "common ground", "No fake deal", MINT, INK),
-              ("KrishiVaani", "Error 503", outage, "OFFLINE!", "The market price", "site goes down", "Prices still shown", ICE, INK)]
+              ("BookMyCampus", "The Click Storm", clicks, "MINE! MINE!", "500 people click the", "same slot at once", "1 booking made", MINT, INK)]
     W, H, D = 1200, 720, 5
     T = D * len(rounds)
     d = Doc(W, H, "Boss fight: six projects against six ways to break them",
@@ -227,7 +229,7 @@ def boss():
         foes.append(f'{g}<g transform="translate(860 {GY})">{art(d)}</g></g>')
         heroes.append(g + f'<path d="M290 460V{GY - 6}h-18M370 460V{GY - 6}h-18" fill="none" stroke="{INK}" stroke-width="13" stroke-linejoin="round"/>'
                       + rect(228, 312, 204, 156, ground, 8) + rect(312, 312, 36, 156, ink, 0, 'opacity=".14"') + rect(228, 312, 204, 24, "#FFFFFF", 8, 'opacity=".3"')
-                      + eyes(330, 376, 30, 17, 5, "#FFFFFF") + brows(330, 350, 30, 30) + d.text(proj, 330, 444, 40, "d", ink, "middle")
+                      + eyes(330, 376, 30, 17, 5, "#FFFFFF") + brows(330, 350, 30, 30) + d.text(proj, 330, 444, 40 if len(proj) < 12 else 37, "d", ink, "middle")
                       + f'<path d="M230 400q-34 10 -26 44" fill="none" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><circle cx="206" cy="448" r="19" fill="{YELLOW}"/>'
                       + f'<g class="fist"><path d="M428 410h44" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><circle cx="486" cy="408" r="25" fill="{YELLOW}"/><path d="M478 396h22M478 407h24" stroke="{INK}" stroke-width="3"/></g></g>')
         w = measure(shout, 64, "d") / 2 + 30
@@ -256,7 +258,7 @@ def boss():
 def bag(langs, projects):
     """An airport X-ray of one backpack. It replaces the CV part of the page."""
     W, H, T = 1200, 690, 12
-    report = [("Phone", "Internship at Prosperr.io", "React Native, Spring Boot, AWS", MINT), ("Scroll", "B.Tech CSE, LPU, 9.04 CGPA", "genuine, held up to the light", YELLOW),
+    report = [("Phone", "SDE Intern at Prosperr.io", "React Native, Spring Boot, AWS", MINT), ("Scroll", "B.Tech CSE, LPU, 9.04 CGPA", "genuine, held up to the light", YELLOW),
               ("Metal", "3 hackathon wins", "set off the alarm three times", CORAL), ("Laptop", f"{projects} projects", ", ".join(f"{n} in {c}" for n, c in langs), LILAC),
               ("Timer", "Kaizen, built solo in 3 hours", "not a bomb, only a deadline", CORAL), ("Liquid", "Coffee, well over 100 ml", "declared as fuel", YELLOW),
               ("Animal", "Rubber duck", "senior debugger, flies free", MINT)]
@@ -319,4 +321,4 @@ def bag(langs, projects):
 if __name__ == "__main__":
     cabinets()
     boss()
-    bag([("TypeScript", 9), ("Java", 8), ("Python", 7), ("JavaScript", 6)], 16)
+    bag([("TypeScript", 10), ("Java", 8), ("Python", 8), ("JavaScript", 6)], 17)
