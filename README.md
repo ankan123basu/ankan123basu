@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/banner.svg" width="100%" alt="Ankan Basu. A product tag with an ink-dot portrait sways on a string: SDE Intern at Prosperr.io, B.Tech CSE at LPU, 9.04 CGPA, one of one."></a>
+  <a href="https://www.linkedin.com/in/ankan-basu-595152271"><img src="assets/banner.svg" width="100%" alt="Ankan Basu. A foil card pack rips open and a holographic one of one card rises out, with a portrait in front of a galaxy: SDE Intern at Prosperr.io, B.Tech CSE at LPU, 9.04 CGPA."></a>
 </p>
 
 **I build for the worst minute of the day:** the sale that just opened, the event that arrived twice, the server that died halfway. I'm an SDE Intern at [Prosperr.io](https://www.prosperr.io), where I work on Android and iOS with React Native, and on the backend with Spring Boot and AWS. On my own time I build backends in Java and AI agents that have to prove they're right. I'm open to software engineering roles.
